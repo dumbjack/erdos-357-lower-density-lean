@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Erdős Problem 357 — Zero Lower Density for Infinite Distinct-Consecutive-Sum Sequences
+  description: Lean 4 formalization by Gemini Neon of Erdos357.erdos_357.variants.infinite_set_lower_density
+    from google-deepmind/formal-conjectures, proving that every strictly increasing infinite
+    sequence of natural numbers whose consecutive interval sums are all distinct has lower density 0,
+    via a pure-integer Erdős–Stöhr multi-scale annulus argument on the Sidon set of prefix sums.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11B13
+  - 11B83
+sources:
+- title: Gelöste und ungelöste Fragen über Basen der natürlichen Zahlenreihe
+  authors:
+  - Alfred Stöhr
+  - Paul Erdős
+  location: J. Reine Angew. Math. 194 (1955), 40–65, 111–140
+  type: paper
+  relationship: formalizes
+  note: Proves that every infinite Sidon set S satisfies liminf |S cap [1, X]| / sqrt(X) = 0,
+    which applied to the prefix sums of A implies lowerDensity (range A) = 0.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/357.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/357.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos357.erdos_357.variants.infinite_set_lower_density.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/357.lean
+  relationship: adapts
+  note: Adapted Set.partialDensity, Set.lowerDensity, Erdos357.HasDistinctSums, and Erdos357.erdos_357.variants.infinite_set_lower_density.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos357.erdos_357.variants.infinite_set_lower_density
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos357
+  statements:
+  - name: erdos_357.variants.infinite_set_lower_density
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/357.lean.
